@@ -32,7 +32,7 @@ function UserDashboard() {
       const token = localStorage.getItem('token');
       if (!token) return navigate('/auth');
 
-      const res = await fetch('http://localhost:3001/api/orders/my-orders', {
+      const res = await fetch('/api/orders/my-orders', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -48,7 +48,7 @@ function UserDashboard() {
     e.preventDefault();
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:3001/api/orders', {
+      const res = await fetch('/api/orders', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

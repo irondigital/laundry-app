@@ -24,8 +24,10 @@ const Order = mongoose.model('Order', orderSchema);
 
 const connectDB = async () => {
     try {
-        // Connect to local MongoDB instance
-        await mongoose.connect('mongodb://127.0.0.1:27017/laundry-system');
+        // Connect to MongoDB (use environment variable for Vercel/Production)
+        const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/laundry-system';
+        await mongoose.connect(MONGODB_URI);
+        console.log(`Connected to MongoDB database: ${MONGODB_URI.split('@').pop()}`);
         console.log('Connected to MongoDB database.');
         
         // Seed default admin

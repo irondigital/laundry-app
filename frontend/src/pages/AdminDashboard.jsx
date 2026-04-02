@@ -30,7 +30,7 @@ function AdminDashboard() {
       const token = localStorage.getItem('token');
       if (!token) return navigate('/admin/login');
 
-      const res = await fetch('http://localhost:3001/api/orders/all', {
+      const res = await fetch('/api/orders/all', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
@@ -48,7 +48,7 @@ function AdminDashboard() {
   const fetchUsers = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:3001/api/users/all', {
+      const res = await fetch('/api/users/all', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
@@ -64,7 +64,7 @@ function AdminDashboard() {
   const updateOrder = async (id, status, deliveryDate, price) => {
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:3001/api/orders/${id}/status`, {
+      const res = await fetch(`/api/orders/${id}/status`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -92,7 +92,7 @@ function AdminDashboard() {
     
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:3001/api/orders/${orderId}`, {
+      const res = await fetch(`/api/orders/${orderId}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -113,7 +113,7 @@ function AdminDashboard() {
     
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:3001/api/users/${userId}`, {
+      const res = await fetch(`/api/users/${userId}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
